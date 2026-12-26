@@ -16,5 +16,13 @@ class Cart:
     def remove(self, sku):
         self.items.pop(sku, None)
 
+    def clear(self):
+        """清空购物车"""
+        self.items.clear()
+
+    def count(self):
+        """返回商品总件数"""
+        return sum(i["qty"] for i in self.items.values())
+
     def total(self):
         return round(sum(i["price"] * i["qty"] for i in self.items.values()), 2)
