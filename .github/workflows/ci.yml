@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+      - name: 静态检查
+        run: ruff check .
+      - name: 单元测试
+        run: pytest -q
+      - name: 变更规模检查(超过400行需拆分)
+        run: |
+          LINES=$(git diff --numstat origin/${{ github.base_ref }}...HEAD | awk '{s+=$1+$2} END {print s+0}')
+          echo "本次变更行数: $LINES"
+          if [ "$LINES" -gt 400 ]; then
+            echo "::error::变更超过400行, 请拆分成多个小的PR"
+            exit 1
+          fi
