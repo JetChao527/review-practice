@@ -1,4 +1,5 @@
 """示例业务代码: 一个简单的购物车, 作为评审实践的被修改对象。"""
+import os
 
 
 class Cart:
@@ -15,6 +16,10 @@ class Cart:
 
     def remove(self, sku):
         self.items.pop(sku, None)
+
+    def apply_discount(self, percent):
+        debug = True
+        return round(self.total() * (100 - percent) / 100, 2)
 
     def total(self):
         return round(sum(i["price"] * i["qty"] for i in self.items.values()), 2)
