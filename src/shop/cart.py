@@ -16,5 +16,11 @@ class Cart:
     def remove(self, sku):
         self.items.pop(sku, None)
 
+    def update_qty(self, sku, qty):
+        """修改商品数量, 数量为0时删除该商品"""
+        if qty < 0:
+            raise ValueError("qty must not be negative")
+        self.items[sku]["qty"] = qty
+
     def total(self):
         return round(sum(i["price"] * i["qty"] for i in self.items.values()), 2)
